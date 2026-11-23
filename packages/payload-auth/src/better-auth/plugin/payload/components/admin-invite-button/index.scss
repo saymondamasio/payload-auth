@@ -1,4 +1,4 @@
-@mixin blur-bg($color: var(--theme-bg), $opacity: 0.75) {
+@mixin blur-bg($color: var(--color-bg), $opacity: 0.75) {
 
   &:before,
   &:after {
@@ -59,8 +59,8 @@
       flex-direction: column;
       gap: 16px;
       border-radius: 3px;
-      border: 1px solid var(--theme-border-color);
-      background-color: var(--theme-elevation-50);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-bg-secondary);
     }
 
     &__close-button {
@@ -90,7 +90,7 @@
 
       p {
         margin: 0;
-        color: var(--theme-elevation-500);
+        color: var(--color-text-secondary);
       }
     }
 
@@ -118,7 +118,7 @@
 
     &__copy-button {
       &:hover {
-        background-color: var(--theme-elevation-200) !important;
+        background-color: var(--color-border-strong) !important;
       }
 
       .btn__label {

@@ -38,7 +38,7 @@ export function TextField({
           }}
           onBlur={field.handleBlur}
           required={required}
-          className="text-field"
+          className={hasError ? "text-field form-input form-input-error" : "text-field form-input"}
         />
         <FieldErrors meta={meta} />
       </FieldInputWrap>
