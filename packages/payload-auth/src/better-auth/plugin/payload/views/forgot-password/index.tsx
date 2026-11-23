@@ -1,6 +1,6 @@
-import { MinimalTemplate } from "@payloadcms/next/templates";
+import { MinimalTemplate } from "@payloadcms/ui/rsc";
 import { Button, Translation } from "@payloadcms/ui";
-import Link from "next/link";
+import { PayloadLink as Link } from "@payloadcms/ui";
 import type { AdminViewServerProps } from "payload";
 import { formatAdminURL } from "payload/shared";
 import React, { Fragment } from "react";

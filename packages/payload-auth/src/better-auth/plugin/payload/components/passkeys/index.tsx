@@ -24,7 +24,8 @@ export async function Passkeys({ ...props }: PasskeysServerComponentProps) {
     },
     limit: 100,
     req,
-    depth: 0
+    depth: 0,
+    overrideAccess: true,
   })) as unknown as { docs: PasskeyWithId[] };
 
   return (

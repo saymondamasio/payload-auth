@@ -92,7 +92,8 @@ export const getGenerateInviteUrlEndpoint = ({
             role: body.role.value,
             url: inviteLink,
             expiresAt
-          }
+          },
+          overrideAccess: true,
         });
         const response = new Response(
           JSON.stringify({

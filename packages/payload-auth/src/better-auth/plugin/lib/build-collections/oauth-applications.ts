@@ -122,7 +122,9 @@ export function buildOauthApplicationsCollection({
     fields: [
       ...(existingOauthApplicationCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

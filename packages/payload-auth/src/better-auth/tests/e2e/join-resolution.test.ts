@@ -164,7 +164,8 @@ describe("Join Resolution", () => {
           updatedAt: new Date().toISOString(),
           user: Number(owner.id),
           impersonatedBy: Number(admin.id)
-        } as any
+        } as any,
+        overrideAccess: true,
       });
 
       const found = await adapter.findOne({

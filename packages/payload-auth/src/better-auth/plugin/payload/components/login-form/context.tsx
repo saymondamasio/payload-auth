@@ -7,7 +7,7 @@ import {
   usernameClient
 } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@payloadcms/ui";
 import React, { createContext, useContext, useMemo, useState } from "react";
 import { adminRoutes } from "@/better-auth/plugin/constants";
 import type { LoginMethod } from "@/better-auth/plugin/types";

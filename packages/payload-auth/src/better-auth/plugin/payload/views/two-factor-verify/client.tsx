@@ -3,7 +3,7 @@
 import { toast, useTranslation } from "@payloadcms/ui";
 import { twoFactorClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@payloadcms/ui";
 import { useMemo } from "react";
 import { z } from "zod";
 import { useAppForm } from "@/shared/form";

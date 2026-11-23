@@ -32,6 +32,7 @@ export function betterAuthStrategy(userSlug?: string): AuthStrategy {
         }
         const user = await payloadAuth.findByID({
           collection: userSlug ?? baseSlugs.users,
+          overrideAccess: true,
           id: userId,
           depth: 0
         });

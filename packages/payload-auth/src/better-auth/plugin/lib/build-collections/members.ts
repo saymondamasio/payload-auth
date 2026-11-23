@@ -83,7 +83,9 @@ export function buildMembersCollection({
     fields: [
       ...(existingMemberCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.members === "function") {

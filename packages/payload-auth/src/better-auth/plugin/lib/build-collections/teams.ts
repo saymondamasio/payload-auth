@@ -85,7 +85,9 @@ export function buildTeamsCollection({
     fields: [
       ...(existingTeamCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.teams === "function") {

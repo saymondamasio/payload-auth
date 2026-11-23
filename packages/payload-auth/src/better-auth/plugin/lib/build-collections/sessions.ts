@@ -150,7 +150,9 @@ export function buildSessionsCollection({
     fields: [
       ...(existingSessionCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.sessions?.collectionOverrides === "function") {

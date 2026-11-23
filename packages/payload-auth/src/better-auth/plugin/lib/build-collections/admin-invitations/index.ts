@@ -111,7 +111,9 @@ export function buildAdminInvitationsCollection({
         },
         virtual: true
       }
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (pluginOptions.adminInvitations?.collectionOverrides) {

@@ -38,7 +38,8 @@ describe("Phone number OTP verification (#160)", () => {
     await payload.update({
       collection: "users",
       id: signUp.user.id,
-      data: { phoneNumber }
+      data: { phoneNumber },
+      overrideAccess: true,
     });
 
     const sendResult = await payload.betterAuth.api.sendPhoneNumberOTP({
@@ -61,7 +62,8 @@ describe("Phone number OTP verification (#160)", () => {
     // The verification row for this identifier must be consumed (deleted).
     const remaining = await payload.find({
       collection: "verifications",
-      where: { identifier: { equals: phoneNumber } }
+      where: { identifier: { equals: phoneNumber } },
+      overrideAccess: true,
     });
     expect(remaining.docs.length).toBe(0);
   });

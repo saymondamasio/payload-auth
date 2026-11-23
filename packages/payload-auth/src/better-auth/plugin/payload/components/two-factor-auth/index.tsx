@@ -267,8 +267,8 @@ export function TwoFactorAuth({
         <div className={`${baseClass}__wrapper`}>
           <Button
             onClick={() => closeModal("two-factor-auth-modal")}
-            buttonStyle="icon-label"
-            size="small"
+            buttonStyle="ghost"
+            size="medium"
             className={`${baseClass}__close-button`}
           >
             <XIcon size={24} />
@@ -296,8 +296,8 @@ export function TwoFactorAuth({
                     <QRCodeSVG value={totpURI} size={200} />
                   </div>
                   <Button
-                    size="small"
-                    buttonStyle="transparent"
+                    size="medium"
+                    buttonStyle="ghost"
                     onClick={copyURI}
                     className="two-factor-auth-modal__copy-btn"
                   >

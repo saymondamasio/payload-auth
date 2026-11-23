@@ -1,4 +1,4 @@
-import { MinimalTemplate } from "@payloadcms/next/templates";
+import { MinimalTemplate } from "@payloadcms/ui/rsc";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AdminViewServerProps } from "payload";
@@ -80,7 +80,8 @@ async function TwoFactorVerify({
       identifier: {
         equals: twoFactorVerifyToken
       }
-    }
+    },
+    overrideAccess: true,
   });
   if (!isValidTwoFactorToken) {
     redirect(`${adminRoute}${loginRoute}`);

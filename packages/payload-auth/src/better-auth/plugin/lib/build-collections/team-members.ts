@@ -77,7 +77,9 @@ export function buildTeamMembersCollection({
     fields: [
       ...(existingTeamMemberCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

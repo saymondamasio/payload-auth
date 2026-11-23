@@ -2,6 +2,9 @@ import type { Session, User } from "better-auth";
 import type { CollectionConfig } from "payload";
 import { getFieldsToSign } from "payload";
 
+/** Payload 4 types `user` as its own `AuthenticatedUser`; Better Auth rows have the same fields. */
+type SignableUser = Parameters<typeof getFieldsToSign>[0]["user"];
+
 export async function prepareUser({
   user,
   userCollection
@@ -15,7 +18,7 @@ export async function prepareUser({
     user: {
       ...user,
       collection: userCollection.slug
-    }
+    } as unknown as SignableUser
   });
 
   return newUser as User & Record<string, any>;
@@ -34,7 +37,7 @@ export async function prepareSession({
     user: {
       ...session,
       collection: sessionCollection.slug
-    }
+    } as unknown as SignableUser
   });
 
   delete filteredSession.email;

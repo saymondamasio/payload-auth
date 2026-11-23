@@ -70,7 +70,8 @@ async function deleteSessionFromDb(
     collection: slug,
     where: { token: { equals: token } },
     limit: 1,
-    req
+    req,
+    overrideAccess: true,
   });
   const session = docs.at(0);
   if (!session) return;
@@ -78,7 +79,8 @@ async function deleteSessionFromDb(
     await payload.delete({
       collection: slug,
       where: { id: { equals: session.id } },
-      req
+      req,
+      overrideAccess: true,
     });
   } catch (error) {
     console.error("Failed to delete session from database during logout:", error);

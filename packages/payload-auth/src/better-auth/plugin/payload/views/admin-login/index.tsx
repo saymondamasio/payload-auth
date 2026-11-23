@@ -1,4 +1,4 @@
-import { MinimalTemplate } from "@payloadcms/next/templates";
+import { MinimalTemplate } from "@payloadcms/ui/rsc";
 import { RenderServerComponent } from "@payloadcms/ui/elements/RenderServerComponent";
 import { redirect } from "next/navigation";
 import { type AdminViewServerProps, type ServerProps } from "payload";
@@ -27,7 +27,8 @@ async function AdminLogin({
   params,
   searchParams,
   pluginOptions,
-  adminInvitationsSlug
+  adminInvitationsSlug,
+  server
 }: AdminLoginProps) {
   const { locale, permissions, req } = initPageResult;
   const {
@@ -55,7 +56,8 @@ async function AdminLogin({
       role: {
         equals: adminRole
       }
-    }
+    },
+    overrideAccess: true,
   });
 
   if (adminCount.totalDocs === 0) {
@@ -66,7 +68,8 @@ async function AdminLogin({
         role: {
           equals: adminRole
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     let token;
@@ -82,7 +85,8 @@ async function AdminLogin({
         data: {
           role: adminRole,
           token
-        }
+        },
+        overrideAccess: true,
       });
     }
 
@@ -146,6 +150,7 @@ async function AdminLogin({
           payload={payload}
           permissions={permissions}
           searchParams={searchParams}
+          server={server}
           user={user ?? undefined}
         />
       </div>
@@ -159,6 +164,7 @@ async function AdminLogin({
           payload,
           permissions,
           searchParams,
+          server,
           user: user ?? undefined
         } satisfies ServerProps
       })}
@@ -192,6 +198,7 @@ async function AdminLogin({
           payload,
           permissions,
           searchParams,
+          server,
           user: user ?? undefined
         } satisfies ServerProps
       })}

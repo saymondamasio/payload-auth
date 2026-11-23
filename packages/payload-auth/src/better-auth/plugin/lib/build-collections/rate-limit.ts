@@ -62,7 +62,9 @@ export function buildRateLimitCollection({
     fields: [
       ...(existingRateLimitCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

@@ -73,7 +73,9 @@ export function buildOrganizationRolesCollection({
     fields: [
       ...(existingOrganizationRolesCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

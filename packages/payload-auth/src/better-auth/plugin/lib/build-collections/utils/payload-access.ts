@@ -1,4 +1,14 @@
-import type { Access, FieldAccess, PayloadRequest } from "payload";
+import type { Access, PayloadRequest } from "payload";
+
+/**
+ * A check that only needs the request. It is assignable both to collection `Access` and to
+ * field-level `FieldAccess` (Payload 4 typed them apart).
+ */
+export type RequestAccess = (args: { req: PayloadRequest }) => boolean;
+
+/** Payload 4's `AuthenticatedUser` has no index signature; the plugin reads its own fields. */
+const userFields = (req: PayloadRequest): Record<string, unknown> | null =>
+  (req?.user as unknown as Record<string, unknown> | null | undefined) ?? null;
 
 export type AdminRolesConfig = {
   adminRoles?: string[];
@@ -14,10 +24,10 @@ export type AdminOrCurrentUserUpdateConfig = AdminOrCurrentUserConfig & {
 };
 
 export const isAdminWithRoles =
-  (config: AdminRolesConfig = {}): FieldAccess =>
+  (config: AdminRolesConfig = {}): RequestAccess =>
   ({ req }) => {
     const { adminRoles = ["admin"] } = config;
-    if (!req?.user || !req.user.role || !hasAdminRoles(adminRoles)({ req }))
+    if (!req?.user || !userFields(req)?.role || !hasAdminRoles(adminRoles)({ req }))
       return false;
     return true;
   };
@@ -38,16 +48,17 @@ export const isAdminOrCurrentUserWithRoles =
 export const hasAdminRoles = (adminRoles: string[]) => {
   return ({ req }: { req: PayloadRequest }): boolean => {
     let userRoles: string[] = [];
-    if (Array.isArray(req.user?.role)) {
-      userRoles = req.user.role;
-    } else if (typeof req.user?.role === "string") {
-      if (req.user.role.includes(",")) {
-        userRoles = req.user.role
+    const role = userFields(req)?.role;
+    if (Array.isArray(role)) {
+      userRoles = role as string[];
+    } else if (typeof role === "string") {
+      if (role.includes(",")) {
+        userRoles = role
           .split(",")
           .map((r: string) => r.trim())
           .filter(Boolean);
-      } else if (req.user.role) {
-        userRoles = [req.user.role];
+      } else if (role) {
+        userRoles = [role];
       }
     }
     if (!userRoles) return false;
@@ -65,7 +76,7 @@ export const isAdminOrCurrentUserUpdateWithAllowedFields = (
       userSlug,
       idField = "id"
     } = config;
-    const user = req.user;
+    const user = userFields(req);
 
     if (isAdminWithRoles({ adminRoles })({ req })) return true;
 
@@ -81,14 +92,15 @@ export const isAdminOrCurrentUserUpdateWithAllowedFields = (
       if (hasPassword || hasCurrentPassword) {
         if (!(hasCurrentPassword && hasPassword)) return false;
         try {
-          if (!user.email) return false;
+          if (typeof user.email !== "string" || !user.email) return false;
 
           const result = await req.payload.login({
             collection: userSlug,
             data: {
               email: user.email,
               password: data.currentPassword
-            }
+            },
+            overrideAccess: true,
           });
 
           if (!result) return false;

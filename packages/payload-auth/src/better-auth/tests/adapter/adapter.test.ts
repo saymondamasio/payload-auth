@@ -37,7 +37,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.delete({
@@ -46,7 +47,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.delete({
@@ -55,7 +57,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.delete({
@@ -64,7 +67,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
   });
   afterAll(async () => {
@@ -74,7 +78,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.delete({
@@ -83,7 +88,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "users",
@@ -91,7 +97,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.delete({
@@ -100,7 +107,8 @@ function deleteAll(payload: BasePayload) {
         id: {
           exists: true
         }
-      }
+      },
+      overrideAccess: true,
     });
   });
 }
@@ -225,7 +233,8 @@ describe("Authentication Flow Tests", async () => {
     // Verify session persisted in Payload DB
     const dbSessions = await payload.find({
       collection: "sessions",
-      where: { token: { equals: session.token } }
+      where: { token: { equals: session.token } },
+      overrideAccess: true,
     });
     expect(dbSessions.docs).toHaveLength(1);
 
@@ -247,7 +256,8 @@ describe("Authentication Flow Tests", async () => {
     // Verify user persisted in Payload DB
     const dbUser = await payload.findByID({
       collection: "users",
-      id: savedUser.id
+      id: savedUser.id,
+      overrideAccess: true,
     });
     expect(dbUser.email).toBe("headers-user@email.com");
 

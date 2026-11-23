@@ -112,7 +112,9 @@ export function buildSubscriptionsCollection({
     fields: [
       ...(existingSubscriptionCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

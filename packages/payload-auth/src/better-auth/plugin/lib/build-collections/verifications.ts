@@ -103,7 +103,9 @@ export function buildVerificationsCollection({
     fields: [
       ...(existingVerificationCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.verifications?.collectionOverrides === "function") {

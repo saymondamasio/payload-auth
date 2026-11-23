@@ -179,7 +179,9 @@ export function buildApiKeysCollection({
     fields: [
       ...(existingApiKeyCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.apiKeys === "function") {

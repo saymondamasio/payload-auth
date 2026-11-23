@@ -41,7 +41,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
           await payload.delete({
             collection: slug,
             where: { user: { equals: userId } },
-            req
+            req,
+            overrideAccess: true,
           });
         }
       }
@@ -53,7 +54,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
         await payload.delete({
           collection: verificationsSlug,
           where: { value: { contains: `"${userId}"` } },
-          req
+          req,
+          overrideAccess: true,
         });
       }
 
@@ -73,7 +75,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
           await payload.delete({
             collection: slug,
             where: { user: { equals: userId } },
-            req
+            req,
+            overrideAccess: true,
           });
         }
       }
@@ -84,7 +87,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
         await payload.delete({
           collection: apikeySlug,
           where: { referenceId: { equals: String(userId) } },
-          req
+          req,
+          overrideAccess: true,
         });
       }
 
@@ -94,7 +98,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
         await payload.delete({
           collection: membersSlug,
           where: { user: { equals: userId } },
-          req
+          req,
+          overrideAccess: true,
         });
       }
 
@@ -103,7 +108,8 @@ export function getBeforeDeleteHook(): CollectionBeforeDeleteHook {
         await payload.delete({
           collection: invitationsSlug,
           where: { inviter: { equals: userId } },
-          req
+          req,
+          overrideAccess: true,
         });
       }
 

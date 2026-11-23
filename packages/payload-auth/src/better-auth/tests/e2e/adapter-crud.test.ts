@@ -33,7 +33,8 @@ describe("Adapter CRUD via Payload Local API", () => {
           email: "payload-create@test.com",
           name: "Payload Create",
           emailVerified: false
-        }
+        },
+        overrideAccess: true,
       });
 
       expect(user.id).toBeDefined();
@@ -53,7 +54,8 @@ describe("Adapter CRUD via Payload Local API", () => {
 
       const user = await payload.findByID({
         collection: "users",
-        id: result.user.id
+        id: result.user.id,
+        overrideAccess: true,
       });
 
       expect(user.email).toBe("crud-read@test.com");
@@ -70,7 +72,8 @@ describe("Adapter CRUD via Payload Local API", () => {
 
       const found = await payload.find({
         collection: "users",
-        where: { email: { equals: "crud-query@test.com" } }
+        where: { email: { equals: "crud-query@test.com" } },
+        overrideAccess: true,
       });
 
       expect(found.docs).toHaveLength(1);
@@ -91,7 +94,8 @@ describe("Adapter CRUD via Payload Local API", () => {
       const updated = await payload.update({
         collection: "users",
         id: result.user.id,
-        data: { name: "After Update" }
+        data: { name: "After Update" },
+        overrideAccess: true,
       });
 
       expect(updated.name).toBe("After Update");
@@ -110,12 +114,14 @@ describe("Adapter CRUD via Payload Local API", () => {
 
       await payload.delete({
         collection: "users",
-        id: result.user.id
+        id: result.user.id,
+        overrideAccess: true,
       });
 
       const found = await payload.find({
         collection: "users",
-        where: { email: { equals: "crud-delete@test.com" } }
+        where: { email: { equals: "crud-delete@test.com" } },
+        overrideAccess: true,
       });
 
       expect(found.docs).toHaveLength(0);
@@ -136,7 +142,8 @@ describe("Adapter CRUD via Payload Local API", () => {
       const accounts = await payload.find({
         collection: "accounts",
         where: { user: { equals: result.user.id } },
-        depth: 0
+        depth: 0,
+        overrideAccess: true,
       });
 
       expect(accounts.docs.length).toBeGreaterThan(0);

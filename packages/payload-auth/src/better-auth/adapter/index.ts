@@ -305,7 +305,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             context: createAdapterContext({
               model: joinModelKey,
               operation: "forwardJoin"
-            })
+            }),
+            overrideAccess: true,
           });
           if (relDoc) {
             // Transform the joined doc the same way the parent doc will be
@@ -378,7 +379,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             data: transformedInput,
             select: convertSelect(model as ModelKey, select, payload),
             context: createAdapterContext({ model, operation: "create" }),
-            depth: CREATE_QUERY_DEPTH
+            depth: CREATE_QUERY_DEPTH,
+            overrideAccess: true,
           });
 
           const transformedResult = transformOutput({
@@ -439,6 +441,7 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             debugLog(["findOneByID", { collectionSlug, id: singleId }]);
             result = await payload.findByID({
               collection: collectionSlug,
+              overrideAccess: true,
               id: singleId,
               select: convertSelect(model as ModelKey, select, payload),
               ...(hasReverseJoins && { joins: payloadJoins }),
@@ -453,6 +456,7 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             debugLog(["findOneByWhere", { collectionSlug, payloadWhere }]);
             const docs = await payload.find({
               collection: collectionSlug,
+              overrideAccess: true,
               where: payloadWhere,
               select: convertSelect(model as ModelKey, select, payload),
               ...(hasReverseJoins && { joins: payloadJoins }),
@@ -553,6 +557,7 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             debugLog(["findManyBySingleID", { collectionSlug, id: singleId }]);
             const doc = await payload.findByID({
               collection: collectionSlug,
+              overrideAccess: true,
               id: singleId,
               ...(hasReverseJoins && { joins: payloadJoins }),
               depth: hasReverseJoins ? 1 : PAYLOAD_QUERY_DEPTH,
@@ -571,6 +576,7 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
 
             const res = await payload.find({
               collection: collectionSlug,
+              overrideAccess: true,
               where: payloadWhere,
               limit: fetchLimit,
               page: 1,
@@ -676,7 +682,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               id,
               data: transformedInput,
               depth: PAYLOAD_QUERY_DEPTH,
-              context: createAdapterContext({ model, operation: "updateByID" })
+              context: createAdapterContext({ model, operation: "updateByID" }),
+              overrideAccess: true,
             });
           } else {
             debugLog(["updateByWhere", { collectionSlug, payloadWhere }]);
@@ -688,7 +695,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               context: createAdapterContext({
                 model,
                 operation: "updateByWhere"
-              })
+              }),
+              overrideAccess: true,
             });
             result = doc.docs[0];
           }
@@ -759,7 +767,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             where: payloadWhere,
             data: transformedInput,
             depth: PAYLOAD_QUERY_DEPTH,
-            context: createAdapterContext({ model, operation: "updateMany" })
+            context: createAdapterContext({ model, operation: "updateMany" }),
+            overrideAccess: true,
           });
 
           debugLog([
@@ -820,7 +829,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               collection: collectionSlug,
               id: singleId,
               depth: PAYLOAD_QUERY_DEPTH,
-              context: createAdapterContext({ model, operation: "deleteByID" })
+              context: createAdapterContext({ model, operation: "deleteByID" }),
+              overrideAccess: true,
             });
             deleteResult = { doc, errors: [] };
           } else {
@@ -832,7 +842,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               context: createAdapterContext({
                 model,
                 operation: "deleteByWhere"
-              })
+              }),
+              overrideAccess: true,
             });
             deleteResult = { doc: doc.docs[0], errors: [] };
           }
@@ -885,7 +896,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             collection: collectionSlug,
             where: payloadWhere,
             depth: PAYLOAD_QUERY_DEPTH,
-            context: createAdapterContext({ model, operation: "deleteMany" })
+            context: createAdapterContext({ model, operation: "deleteMany" }),
+            overrideAccess: true,
           });
 
           debugLog([
@@ -946,7 +958,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
                 context: createAdapterContext({
                   model,
                   operation: "consumeOneRead"
-                })
+                }),
+                overrideAccess: true,
               })
               .catch((error) => {
                 if (
@@ -967,7 +980,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               context: createAdapterContext({
                 model,
                 operation: "consumeOneRead"
-              })
+              }),
+              overrideAccess: true,
             });
             found = docs.docs[0] ?? null;
           }
@@ -988,7 +1002,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               context: createAdapterContext({
                 model,
                 operation: "consumeOneDelete"
-              })
+              }),
+              overrideAccess: true,
             });
           } catch (error) {
             if (
@@ -1069,7 +1084,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
                 context: createAdapterContext({
                   model,
                   operation: "incrementOneRead"
-                })
+                }),
+                overrideAccess: true,
               })
               .catch((error) => {
                 if (
@@ -1090,7 +1106,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
               context: createAdapterContext({
                 model,
                 operation: "incrementOneRead"
-              })
+              }),
+              overrideAccess: true,
             });
             current = docs.docs[0] ?? null;
           }
@@ -1126,7 +1143,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
             where: payloadWhere,
             data: transformedInput,
             depth: PAYLOAD_QUERY_DEPTH,
-            context: createAdapterContext({ model, operation: "incrementOne" })
+            context: createAdapterContext({ model, operation: "incrementOne" }),
+            overrideAccess: true,
           });
 
           const updated = doc.docs[0] ?? null;
@@ -1187,7 +1205,8 @@ const payloadAdapter: PayloadAdapter = ({ payloadClient, adapterConfig }) => {
           const result = await payload.count({
             collection: collectionSlug,
             where: payloadWhere,
-            context: createAdapterContext({ model, operation: "count" })
+            context: createAdapterContext({ model, operation: "count" }),
+            overrideAccess: true,
           });
 
           debugLog([

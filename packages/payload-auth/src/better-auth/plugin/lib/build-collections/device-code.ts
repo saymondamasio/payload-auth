@@ -68,7 +68,9 @@ export function buildDeviceCodeCollection({
     fields: [
       ...(existingDeviceCodeCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

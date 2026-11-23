@@ -80,13 +80,15 @@ describe("Access Control", () => {
       await payload.update({
         collection: "users",
         id: adminUser.id,
-        data: { role: ["admin"] }
+        data: { role: ["admin"] },
+        overrideAccess: true,
       });
 
       // Fetch the admin user with updated role
       const admin = await payload.findByID({
         collection: "users",
-        id: adminUser.id
+        id: adminUser.id,
+        overrideAccess: true,
       });
 
       // Query as admin
@@ -110,7 +112,8 @@ describe("Access Control", () => {
       // Fetch from Payload to get the native ID type
       const fullUser = await payload.findByID({
         collection: "users",
-        id: saved.id
+        id: saved.id,
+        overrideAccess: true,
       });
 
       const result = await payload.findByID({
@@ -134,7 +137,8 @@ describe("Access Control", () => {
 
       const fullUser1 = await payload.findByID({
         collection: "users",
-        id: saved1.id
+        id: saved1.id,
+        overrideAccess: true,
       });
 
       try {

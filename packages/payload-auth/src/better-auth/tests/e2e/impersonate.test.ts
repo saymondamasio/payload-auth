@@ -30,7 +30,8 @@ describe("Admin impersonation role handling (#128)", () => {
     await payload.update({
       collection: "users",
       id: adminUser.id,
-      data: { role: ["admin"] }
+      data: { role: ["admin"] },
+      overrideAccess: true,
     });
     // Re-login so the session cookie cache reflects the new role
     const { headers: freshAdminHeaders } = await test.login({ userId: adminUser.id });

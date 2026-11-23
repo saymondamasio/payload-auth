@@ -31,19 +31,23 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
   async function cleanup() {
     await payload.delete({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "admin-invitations",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "sessions",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "accounts",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
   }
 
@@ -63,7 +67,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: futureExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     // Sign up with the invite token passed via header
@@ -81,7 +86,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
     // Verify user was created with admin role
     const users = await payload.find({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     expect(users.docs.length).toBe(1);
     expect(users.docs[0].role).toContain("admin");
@@ -100,7 +106,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
     // User should have default role, not admin
     const users = await payload.find({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     expect(users.docs.length).toBe(1);
     expect(users.docs[0].role).not.toContain("admin");
@@ -121,7 +128,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
 
     const users = await payload.find({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     expect(users.docs.length).toBe(1);
     expect(users.docs[0].role).not.toContain("admin");
@@ -136,7 +144,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: futureExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     // First signup consumes the token
@@ -154,7 +163,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
     // Verify the invitation was consumed (deleted from DB)
     const invitations = await payload.find({
       collection: "admin-invitations",
-      where: { token: { equals: token } }
+      where: { token: { equals: token } },
+      overrideAccess: true,
     });
     expect(invitations.docs.length).toBe(0);
   });
@@ -171,7 +181,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: futureExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     // Sign up (which will use the token in the after middleware)
@@ -189,7 +200,8 @@ describe("Admin Invite Role Assignment (P0-3 / P0-4 Regression)", async () => {
     // Token should be consumed regardless
     const invitations = await payload.find({
       collection: "admin-invitations",
-      where: { token: { equals: token } }
+      where: { token: { equals: token } },
+      overrideAccess: true,
     });
     expect(invitations.docs.length).toBe(0);
   });

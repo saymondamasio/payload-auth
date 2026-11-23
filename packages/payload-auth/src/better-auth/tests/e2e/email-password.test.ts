@@ -39,7 +39,8 @@ describe("Email/Password Auth Flow", () => {
 
       const found = await payload.find({
         collection: "users",
-        where: { email: { equals: "persist@test.com" } }
+        where: { email: { equals: "persist@test.com" } },
+        overrideAccess: true,
       });
 
       expect(found.docs).toHaveLength(1);
@@ -55,7 +56,8 @@ describe("Email/Password Auth Flow", () => {
 
       const accounts = await payload.find({
         collection: "accounts",
-        where: { user: { equals: body.user.id } }
+        where: { user: { equals: body.user.id } },
+        overrideAccess: true,
       });
 
       expect(accounts.docs).toHaveLength(1);
@@ -71,7 +73,8 @@ describe("Email/Password Auth Flow", () => {
 
       const user = await payload.findByID({
         collection: "users",
-        id: body.user.id
+        id: body.user.id,
+        overrideAccess: true,
       });
 
       expect(user.role).toBeDefined();
@@ -160,7 +163,8 @@ describe("Email/Password Auth Flow", () => {
 
       const sessions = await payload.find({
         collection: "sessions",
-        where: { user: { equals: user.id } }
+        where: { user: { equals: user.id } },
+        overrideAccess: true,
       });
 
       expect(sessions.docs.length).toBeGreaterThan(0);

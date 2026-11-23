@@ -33,7 +33,8 @@ describe("Social Login Flow", () => {
           emailVerified: true,
           createdAt: now.toISOString(),
           updatedAt: now.toISOString()
-        }
+        },
+        overrideAccess: true,
       });
 
       const account = await payload.create({
@@ -45,7 +46,8 @@ describe("Social Login Flow", () => {
           accessToken: "mock-access-token",
           createdAt: now.toISOString(),
           updatedAt: now.toISOString()
-        }
+        },
+        overrideAccess: true,
       });
 
       return { user, account };
@@ -129,7 +131,8 @@ describe("Social Login Flow", () => {
       // Verify the session was persisted in the DB
       const dbSessions = await payload.find({
         collection: "sessions",
-        where: { token: { equals: session.token } }
+        where: { token: { equals: session.token } },
+        overrideAccess: true,
       });
       expect(dbSessions.docs).toHaveLength(1);
     });

@@ -67,7 +67,8 @@ export async function cleanupAll(payload: BasePayload) {
     try {
       await payload.delete({
         collection: slug,
-        where: { id: { exists: true } }
+        where: { id: { exists: true } },
+        overrideAccess: true,
       });
     } catch {
       // Collection may not exist in this config

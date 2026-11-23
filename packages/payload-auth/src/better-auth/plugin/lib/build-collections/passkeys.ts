@@ -121,7 +121,9 @@ export function buildPasskeysCollection({
     fields: [
       ...(existingPasskeyCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.passkeys === "function") {

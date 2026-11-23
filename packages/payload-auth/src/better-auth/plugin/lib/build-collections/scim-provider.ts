@@ -87,7 +87,9 @@ export function buildScimProviderCollection({
     fields: [
       ...(existingScimProviderCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.scim === "function") {

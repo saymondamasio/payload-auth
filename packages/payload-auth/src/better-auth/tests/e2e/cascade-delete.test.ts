@@ -25,20 +25,23 @@ describe("Cascade Delete on User Deletion", () => {
     // Verify session exists
     const sessionsBefore = await payload.find({
       collection: "sessions",
-      where: { user: { equals: user.id } }
+      where: { user: { equals: user.id } },
+      overrideAccess: true,
     });
     expect(sessionsBefore.docs.length).toBeGreaterThan(0);
 
     // Delete user
     await payload.delete({
       collection: "users",
-      id: user.id
+      id: user.id,
+      overrideAccess: true,
     });
 
     // Sessions should be cleaned up
     const sessionsAfter = await payload.find({
       collection: "sessions",
-      where: { user: { equals: user.id } }
+      where: { user: { equals: user.id } },
+      overrideAccess: true,
     });
     expect(sessionsAfter.docs).toHaveLength(0);
   });
@@ -51,20 +54,23 @@ describe("Cascade Delete on User Deletion", () => {
     // Verify account exists
     const accountsBefore = await payload.find({
       collection: "accounts",
-      where: { user: { equals: user.id } }
+      where: { user: { equals: user.id } },
+      overrideAccess: true,
     });
     expect(accountsBefore.docs.length).toBeGreaterThan(0);
 
     // Delete user
     await payload.delete({
       collection: "users",
-      id: user.id
+      id: user.id,
+      overrideAccess: true,
     });
 
     // Accounts should be cleaned up
     const accountsAfter = await payload.find({
       collection: "accounts",
-      where: { user: { equals: user.id } }
+      where: { user: { equals: user.id } },
+      overrideAccess: true,
     });
     expect(accountsAfter.docs).toHaveLength(0);
   });
@@ -84,7 +90,8 @@ describe("Cascade Delete on User Deletion", () => {
           identifier: "cascade-verify@test.com",
           value: JSON.stringify({ email: "cascade-verify@test.com", userId: user.id }),
           expiresAt: new Date(Date.now() + 3600000).toISOString()
-        }
+        },
+        overrideAccess: true,
       });
     } catch {
       // Verification may require different fields depending on config
@@ -93,13 +100,15 @@ describe("Cascade Delete on User Deletion", () => {
     // Delete user
     await payload.delete({
       collection: "users",
-      id: user.id
+      id: user.id,
+      overrideAccess: true,
     });
 
     // Verifications containing this user's ID should be cleaned up
     const verificationsAfter = await payload.find({
       collection: "verifications",
-      where: { identifier: { equals: "cascade-verify@test.com" } }
+      where: { identifier: { equals: "cascade-verify@test.com" } },
+      overrideAccess: true,
     });
     expect(verificationsAfter.docs).toHaveLength(0);
   });

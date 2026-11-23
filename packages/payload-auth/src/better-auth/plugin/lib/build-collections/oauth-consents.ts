@@ -97,7 +97,9 @@ export function buildOauthConsentsCollection({
     fields: [
       ...(existingOauthConsentCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

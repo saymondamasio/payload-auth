@@ -16,7 +16,8 @@ describe("Null Value Handling", async () => {
     // Clean up any existing test data
     await payload.delete({
       collection: "users",
-      where: { email: { equals: "null-test@test.com" } }
+      where: { email: { equals: "null-test@test.com" } },
+      overrideAccess: true,
     });
   });
 
@@ -26,18 +27,21 @@ describe("Null Value Handling", async () => {
       try {
         await payload.delete({
           collection: "users",
-          id: testUserId
+          id: testUserId,
+          overrideAccess: true,
         });
       } catch {}
     }
     // Clean up sessions and accounts for this user
     await payload.delete({
       collection: "sessions",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "accounts",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
   });
 
@@ -58,7 +62,8 @@ describe("Null Value Handling", async () => {
     // Verify the user was created with an image
     const user = await payload.findByID({
       collection: "users",
-      id: testUserId
+      id: testUserId,
+      overrideAccess: true,
     });
     expect(user.image).toBe("https://example.com/avatar.png");
   });
@@ -88,7 +93,8 @@ describe("Null Value Handling", async () => {
     // Verify the image was actually cleared in the database
     const user = await payload.findByID({
       collection: "users",
-      id: testUserId
+      id: testUserId,
+      overrideAccess: true,
     });
 
     // Image should be null/empty after the update
@@ -100,7 +106,8 @@ describe("Null Value Handling", async () => {
     await payload.update({
       collection: "users",
       id: testUserId,
-      data: { image: "https://example.com/restored.png" }
+      data: { image: "https://example.com/restored.png" },
+      overrideAccess: true,
     });
 
     const adapter = payloadAdapter({
@@ -126,7 +133,8 @@ describe("Null Value Handling", async () => {
     // Verify image was NOT cleared
     const user = await payload.findByID({
       collection: "users",
-      id: testUserId
+      id: testUserId,
+      overrideAccess: true,
     });
     expect(user.image).toBe("https://example.com/restored.png");
   });

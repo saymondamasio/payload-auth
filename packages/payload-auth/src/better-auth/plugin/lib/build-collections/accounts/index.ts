@@ -165,7 +165,9 @@ export function buildAccountsCollection({
     fields: [
       ...(existingAccountCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.accounts?.collectionOverrides === "function") {

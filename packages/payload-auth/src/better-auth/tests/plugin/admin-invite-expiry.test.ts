@@ -33,19 +33,23 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
   async function cleanup() {
     await payload.delete({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "admin-invitations",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "sessions",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "accounts",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
   }
 
@@ -62,7 +66,8 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: pastExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.betterAuth.api.signUpEmail({
@@ -78,7 +83,8 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
 
     const users = await payload.find({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     expect(users.docs.length).toBe(1);
     expect(users.docs[0].role).not.toContain("admin");
@@ -93,7 +99,8 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: pastExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.betterAuth.api.signUpEmail({
@@ -109,7 +116,8 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
 
     const invitations = await payload.find({
       collection: "admin-invitations",
-      where: { token: { equals: token } }
+      where: { token: { equals: token } },
+      overrideAccess: true,
     });
     expect(invitations.docs.length).toBe(1);
   });
@@ -123,7 +131,8 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
         role: "admin",
         url: `http://localhost:3000/admin/signup?token=${token}`,
         expiresAt: futureExpiry()
-      }
+      },
+      overrideAccess: true,
     });
 
     await payload.betterAuth.api.signUpEmail({
@@ -139,14 +148,16 @@ describe("Admin Invite Token Expiry (NEW-2)", async () => {
 
     const users = await payload.find({
       collection: "users",
-      where: { email: { equals: testEmail } }
+      where: { email: { equals: testEmail } },
+      overrideAccess: true,
     });
     expect(users.docs.length).toBe(1);
     expect(users.docs[0].role).toContain("admin");
 
     const invitations = await payload.find({
       collection: "admin-invitations",
-      where: { token: { equals: token } }
+      where: { token: { equals: token } },
+      overrideAccess: true,
     });
     expect(invitations.docs.length).toBe(0);
   });

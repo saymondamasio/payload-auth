@@ -265,6 +265,7 @@ describe("betterAuthStrategy", () => {
     expect(result.user!.collection).toBe("users");
     expect(mockPayloadAuth.findByID).toHaveBeenCalledWith({
       collection: "users",
+      overrideAccess: true,
       id: "user-1",
       depth: 0
     });

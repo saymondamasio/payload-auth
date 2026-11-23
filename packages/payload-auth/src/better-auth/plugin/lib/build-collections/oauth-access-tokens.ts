@@ -123,7 +123,9 @@ export function buildOauthAccessTokensCollection({
     fields: [
       ...(existingOauthAccessTokenCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

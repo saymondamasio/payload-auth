@@ -100,7 +100,9 @@ export function buildInvitationsCollection({
     fields: [
       ...(existingInvitationCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

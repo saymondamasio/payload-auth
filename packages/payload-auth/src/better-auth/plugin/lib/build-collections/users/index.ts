@@ -334,7 +334,6 @@ export function buildUsersCollection({
               name: "managePasskeys",
               type: "ui" as const,
               admin: {
-                disableBulkEdit: true,
                 components: {
                   Field: {
                     path: "payload-auth/better-auth/plugin/rsc#Passkeys",
@@ -344,12 +343,15 @@ export function buildUsersCollection({
                       pluginOptions
                     }
                   }
-                }
+                },
+                disabled: { bulkEdit: true },
               }
             } as UIField
           ]
         : [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (pluginOptions.users?.collectionOverrides) {

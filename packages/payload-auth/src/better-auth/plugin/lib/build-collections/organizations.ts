@@ -143,7 +143,9 @@ export function buildOrganizationsCollection({
       ...(existingOrganizationCollection?.fields ?? []),
       ...(collectionFields ?? []),
       ...joinFields
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

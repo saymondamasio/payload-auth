@@ -2,7 +2,7 @@
 
 import { Button, toast } from "@payloadcms/ui";
 import { Key, Mail } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@payloadcms/ui";
 import React, { useEffect, useRef, useState } from "react";
 import { socialProviders } from "@/better-auth/plugin/constants";
 import type { SocialProvider } from "@/better-auth/plugin/types";

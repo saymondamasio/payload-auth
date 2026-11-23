@@ -29,7 +29,8 @@ describe("Admin Plugin Features", () => {
 
       const dbUser = await payload.findByID({
         collection: "users",
-        id: user.id
+        id: user.id,
+        overrideAccess: true,
       });
 
       expect(dbUser.role).toBeDefined();
@@ -44,7 +45,8 @@ describe("Admin Plugin Features", () => {
       const updated = await payload.update({
         collection: "users",
         id: user.id,
-        data: { role: ["admin"] }
+        data: { role: ["admin"] },
+        overrideAccess: true,
       });
 
       expect(updated.role).toContain("admin");
@@ -60,7 +62,8 @@ describe("Admin Plugin Features", () => {
       const updated = await payload.update({
         collection: "users",
         id: user.id,
-        data: { banned: true, banReason: "Test ban" }
+        data: { banned: true, banReason: "Test ban" },
+        overrideAccess: true,
       });
 
       expect(updated.banned).toBe(true);
@@ -77,7 +80,8 @@ describe("Admin Plugin Features", () => {
       await payload.update({
         collection: "users",
         id: user.id,
-        data: { banned: true }
+        data: { banned: true },
+        overrideAccess: true,
       });
 
       // Try to sign in again
@@ -99,7 +103,8 @@ describe("Admin Plugin Features", () => {
 
       const sessions = await payload.find({
         collection: "sessions",
-        where: { user: { equals: user.id } }
+        where: { user: { equals: user.id } },
+        overrideAccess: true,
       });
 
       expect(sessions.docs.length).toBeGreaterThan(0);

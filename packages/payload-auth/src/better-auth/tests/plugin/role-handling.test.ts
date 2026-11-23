@@ -36,7 +36,8 @@ describe("Role Handling", async () => {
   it("stores role as an array in Payload (hasMany select field)", async () => {
     const user = await payload.findByID({
       collection: "users",
-      id: userId
+      id: userId,
+      overrideAccess: true,
     });
 
     // Role should be stored as an array (Payload hasMany select)
@@ -51,13 +52,15 @@ describe("Role Handling", async () => {
       id: userId,
       data: {
         role: ["admin", "user"]
-      }
+      },
+      overrideAccess: true,
     });
 
     // Read back via Payload
     const user = await payload.findByID({
       collection: "users",
-      id: userId
+      id: userId,
+      overrideAccess: true,
     });
 
     expect(Array.isArray(user.role)).toBe(true);
@@ -71,12 +74,14 @@ describe("Role Handling", async () => {
       id: userId,
       data: {
         role: ["user"]
-      }
+      },
+      overrideAccess: true,
     });
 
     const user = await payload.findByID({
       collection: "users",
-      id: userId
+      id: userId,
+      overrideAccess: true,
     });
 
     expect(Array.isArray(user.role)).toBe(true);
@@ -87,7 +92,8 @@ describe("Role Handling", async () => {
     await payload.update({
       collection: "users",
       id: userId,
-      data: { role: ["user"] }
+      data: { role: ["user"] },
+      overrideAccess: true,
     });
 
     const { session, headers } = await test.login({ userId });
@@ -106,7 +112,8 @@ describe("Role Handling", async () => {
     // The authoritative role lives on the Payload user document
     const payloadUser = await payload.findByID({
       collection: "users",
-      id: userId
+      id: userId,
+      overrideAccess: true,
     });
     expect(Array.isArray(payloadUser.role)).toBe(true);
     expect(payloadUser.role).toContain("user");

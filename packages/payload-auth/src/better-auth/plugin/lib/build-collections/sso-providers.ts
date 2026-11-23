@@ -89,7 +89,9 @@ export function buildSsoProvidersCollection({
     fields: [
       ...(existingSsoProviderCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (

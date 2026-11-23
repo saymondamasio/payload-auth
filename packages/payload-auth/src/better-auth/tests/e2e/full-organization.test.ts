@@ -56,24 +56,29 @@ describe("Full organization resolution (#124)", () => {
     // test, corrupting the shared scratch DB for later runs.
     await payload.delete({
       collection: "teamMembers",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "teams",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await cleanupAll(payload);
     await payload.delete({
       collection: "organizations",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "members",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
     await payload.delete({
       collection: "invitations",
-      where: { id: { exists: true } }
+      where: { id: { exists: true } },
+      overrideAccess: true,
     });
   });
 
@@ -94,7 +99,8 @@ describe("Full organization resolution (#124)", () => {
     // Sanity check: createOrganization auto-adds the creator as a member.
     const memberDocs = await payload.find({
       collection: "members",
-      where: { organization: { equals: org!.id } }
+      where: { organization: { equals: org!.id } },
+      overrideAccess: true,
     });
     expect(memberDocs.docs.length).toBe(1);
 

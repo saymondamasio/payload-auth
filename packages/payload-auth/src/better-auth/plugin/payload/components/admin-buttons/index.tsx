@@ -3,7 +3,7 @@
 import { Button, toast, useDocumentInfo, useFormFields } from "@payloadcms/ui";
 import { adminClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@payloadcms/ui";
 import React, { Fragment, useMemo } from "react";
 
 import "./index.scss";
@@ -117,7 +117,7 @@ export function AdminButtons({ baseURL, basePath }: AdminButtonsProps) {
       {!isBanned ? (
         <Button
           onClick={handleBan}
-          buttonStyle="error"
+          buttonStyle="destructive"
           className="ban-button"
           size="medium"
         >

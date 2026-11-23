@@ -24,14 +24,16 @@ describe("Adapter consumeOne", async () => {
   beforeAll(async () => {
     await payload.delete({
       collection: "verifications",
-      where: { identifier: { equals: identifier } }
+      where: { identifier: { equals: identifier } },
+      overrideAccess: true,
     });
   });
 
   afterAll(async () => {
     await payload.delete({
       collection: "verifications",
-      where: { identifier: { equals: identifier } }
+      where: { identifier: { equals: identifier } },
+      overrideAccess: true,
     });
   });
 

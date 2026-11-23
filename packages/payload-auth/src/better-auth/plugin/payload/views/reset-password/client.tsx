@@ -2,7 +2,7 @@
 
 import { toast, useAuth, useConfig, useTranslation } from "@payloadcms/ui";
 import { createAuthClient } from "better-auth/react";
-import { useRouter } from "next/navigation.js";
+import { useRouter } from "@payloadcms/ui";
 import { formatAdminURL } from "payload/shared";
 import React, { useMemo } from "react";
 import { z } from "zod";

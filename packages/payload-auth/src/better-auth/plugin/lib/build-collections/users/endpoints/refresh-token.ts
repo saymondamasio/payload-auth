@@ -4,7 +4,7 @@ import {
   type Endpoint,
   getFieldsToSign,
   refreshOperation,
-  TypedUser
+  type AuthenticatedUser
 } from "payload";
 import { adminEndpoints } from "@/better-auth/plugin/constants";
 import { getSignedCookie } from "@/better-auth/plugin/helpers/get-signed-cookie";
@@ -73,7 +73,8 @@ export const getRefreshTokenEndpoint = (userSlug: string): Endpoint => {
       const user = await payload.findByID({
         collection: userSlug as string,
         id: res.session.userId,
-        depth: 0
+        depth: 0,
+        overrideAccess: true,
       });
 
       if (!user) {
@@ -85,7 +86,7 @@ export const getRefreshTokenEndpoint = (userSlug: string): Endpoint => {
       const cookieCacheFields = getFieldsToSign({
         collectionConfig: userCollection?.config,
         email: user.email,
-        user: user as TypedUser
+        user: user as AuthenticatedUser
       });
 
       const responseData = {

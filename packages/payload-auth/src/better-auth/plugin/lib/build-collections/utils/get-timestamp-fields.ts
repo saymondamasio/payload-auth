@@ -17,8 +17,8 @@ export function getTimestampFields(
       type: "date",
       saveToJWT: options.saveUpdatedAtToJWT,
       admin: {
-        disableBulkEdit: true,
-        hidden: true
+        hidden: true,
+        disabled: { bulkEdit: true },
       },
       index: true,
       label: ({ t }) => t("general:updatedAt")
@@ -27,8 +27,8 @@ export function getTimestampFields(
       name: "createdAt",
       saveToJWT: options.saveCreatedAtToJWT,
       admin: {
-        disableBulkEdit: true,
-        hidden: true
+        hidden: true,
+        disabled: { bulkEdit: true },
       },
       type: "date",
       index: true,

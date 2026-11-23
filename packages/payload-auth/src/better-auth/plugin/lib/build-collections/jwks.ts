@@ -68,7 +68,9 @@ export function buildJwksCollection({
     fields: [
       ...(existingJwksCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (typeof pluginOptions.pluginCollectionOverrides?.jwks === "function") {

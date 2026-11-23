@@ -24,7 +24,7 @@ describe("Organization role handling (#112)", () => {
     // reference users/organizations, so they must go before cleanupAll deletes users.
     for (const slug of ["invitations", "members", "teamMembers", "teams", "organizations"] as const) {
       try {
-        await payload.delete({ collection: slug as any, where: { id: { exists: true } } });
+        await payload.delete({ collection: slug as any, where: { id: { exists: true } }, overrideAccess: true });
       } catch {
         // collection may not exist
       }
@@ -51,7 +51,8 @@ describe("Organization role handling (#112)", () => {
 
     const members = await payload.find({
       collection: "members" as any,
-      where: { organization: { equals: org!.id } }
+      where: { organization: { equals: org!.id } },
+      overrideAccess: true,
     });
 
     expect(members.docs.length).toBeGreaterThan(0);
@@ -92,7 +93,8 @@ describe("Organization role handling (#112)", () => {
 
     const invitationDoc = await payload.findByID({
       collection: "invitations" as any,
-      id: (invitation as any).id
+      id: (invitation as any).id,
+      overrideAccess: true,
     });
 
     expect(typeof invitationDoc.role).toBe("string");

@@ -79,7 +79,9 @@ export function buildTwoFactorsCollection({
     fields: [
       ...(existingTwoFactorCollection?.fields ?? []),
       ...(collectionFields ?? [])
-    ]
+    ],
+    versions: false,
+    authorship: false,
   };
 
   if (
