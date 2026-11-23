@@ -1,3 +1,11 @@
+> **Fork with Payload 4.0 beta support.** Published as `@saymondamasio/payload-auth`. The plugin
+> refers to itself as `payload-auth` (admin import map paths, internal imports), so install it
+> under that name with an npm alias:
+>
+> ```json
+> "payload-auth": "npm:@saymondamasio/payload-auth@4.0.0-beta.0"
+> ```
+
 # payload-auth
 
 Better Auth for [Payload CMS](https://payloadcms.com). One auth system for your admin panel and your app.

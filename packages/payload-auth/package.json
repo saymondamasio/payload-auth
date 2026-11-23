@@ -1,10 +1,10 @@
 {
-  "name": "payload-auth",
-  "version": "1.8.0",
-  "description": "The most powerful authentication solution for Payload CMS",
+  "name": "@saymondamasio/payload-auth",
+  "version": "4.0.0-beta.0",
+  "description": "Fork of payload-auth (Better Auth for Payload CMS) with Payload 4.0 beta support.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/payload-auth/payload-auth.git",
+    "url": "https://github.com/saymondamasio/payload-auth.git",
     "directory": "packages/payload-auth"
   },
   "bugs": {
@@ -129,5 +129,9 @@
     "jose": "6.1.3",
     "lucide-react": "0.562.0",
     "qrcode.react": "4.2.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
   }
 }
