@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, toast } from "@payloadcms/ui";
+import { Button, toast, useTranslation } from "@payloadcms/ui";
 import { Key, Mail } from "lucide-react";
 import { useRouter } from "@payloadcms/ui";
 import React, { useEffect, useRef, useState } from "react";
@@ -12,6 +12,14 @@ import { useLoginForm } from "./context";
 import "./index.scss";
 
 const baseClass = "login-form-methods";
+
+/** "Or login with" in the admin language (Portuguese and Spanish, English otherwise). */
+function dividerText(language: string | undefined, isSignup: boolean): string {
+  const lang = (language ?? "en").toLowerCase();
+  if (lang.startsWith("pt")) return isSignup ? "ou cadastre-se com" : "ou entre com";
+  if (lang.startsWith("es")) return isSignup ? "o regístrate con" : "o inicia sesión con";
+  return isSignup ? "or sign up with" : "or login with";
+}
 
 function MagicLinkButton() {
   const { email, authClient, redirectUrl, showIconOnly } = useLoginForm();
@@ -179,7 +187,9 @@ function SocialButton({ provider, setLoading }: SocialButtonProps) {
 export function AlternativeMethods() {
   const { alternativeMethods, hasMethod, isSignup, showIconOnly } =
     useLoginForm();
+  const { i18n } = useTranslation();
   const [_, setLoading] = useState(false);
+  const dividerLabel = dividerText(i18n.language, isSignup);
 
   if (alternativeMethods.length === 0) return null;
 
@@ -187,7 +197,7 @@ export function AlternativeMethods() {
     <>
       {hasMethod("emailPassword") && (
         <div className={`${baseClass}__divider`}>
-          <span>Or {isSignup ? "sign up" : "login"} with</span>
+          <span>{dividerLabel}</span>
         </div>
       )}
       <div
