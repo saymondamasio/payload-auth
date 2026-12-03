@@ -26,6 +26,21 @@ import { getDefaultCollectionSlug } from "./get-collection-slug";
  * @param config - The BetterAuth options fed into `getAuthTables`.
  * @returns A map keyed by static table keys, each value containing `{ modelName, fields, order }`.
  */
+type TableIndex = { fields: string[]; unique?: boolean };
+
+function pluginIndexes(
+  options: PayloadAuthOptions["betterAuthOptions"],
+  modelKey: string
+): TableIndex[] | undefined {
+  for (const plugin of options?.plugins ?? []) {
+    const indexes = (
+      plugin.schema as Record<string, { indexes?: TableIndex[] }> | undefined
+    )?.[modelKey]?.indexes;
+    if (indexes?.length) return indexes;
+  }
+  return undefined;
+}
+
 export function getDefaultBetterAuthSchema(
   pluginOptions: PayloadAuthOptions
 ): BetterAuthSchemas {
@@ -89,10 +104,15 @@ export function getDefaultBetterAuthSchema(
       continue;
     }
 
+    // Older Better Auth versions drop plugin indexes from getAuthTables.
+    const indexes =
+      (table as { indexes?: TableIndex[] }).indexes ??
+      pluginIndexes(betterAuthOptions, modelKey);
     schema[modelKey] = {
       modelName: resolvedModelName,
       fields: actualFields,
-      order: table.order || Infinity
+      order: table.order || Infinity,
+      ...(indexes?.length ? { indexes } : {})
     };
   }
 

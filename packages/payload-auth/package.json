@@ -1,6 +1,6 @@
 {
   "name": "@saymondamasio/payload-auth",
-  "version": "4.0.0-beta.2",
+  "version": "4.0.0-beta.3",
   "description": "Fork of payload-auth (Better Auth for Payload CMS) with Payload 4.0 beta support.",
   "repository": {
     "type": "git",

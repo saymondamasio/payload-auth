@@ -3,7 +3,7 @@
 > under that name with an npm alias:
 >
 > ```json
-> "payload-auth": "npm:@saymondamasio/payload-auth@4.0.0-beta.2"
+> "payload-auth": "npm:@saymondamasio/payload-auth@4.0.0-beta.3"
 > ```
 >
 > The auth screens can be replaced the way Payload's own are: a view under

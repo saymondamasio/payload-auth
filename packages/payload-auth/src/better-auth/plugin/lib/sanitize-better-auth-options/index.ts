@@ -22,6 +22,7 @@ import { configureDeviceAuthorizationPlugin } from "./device-authorization-plugi
 import { configureOidcPlugin } from "./oidc-plugin";
 import { configureOrganizationPlugin } from "./organizations-plugin";
 import { configurePasskeyPlugin } from "./passkey-plugin";
+import { configurePluginModels } from "./plugin-models";
 import { configureSsoPlugin } from "./sso-plugin";
 import { configureTwoFactorPlugin } from "./two-factor-plugin";
 import { adminAfterRoleMiddleware } from "./utils/admin-after-role-middleware";
@@ -157,9 +158,11 @@ export function sanitizeBetterAuthOptions({
       betterAuthOptions.plugins.forEach((plugin) => {
         const configurator = pluginConfigurators[plugin.id];
         if (configurator) configurator(plugin as any);
+        else configurePluginModels(plugin as any, resolvedSchemas);
       });
 
-      // All plugins are kept — unsupported ones pass through unconfigured
+      // All plugins are kept — unsupported ones get their models pointed at
+      // the collections built for them
     } catch (error) {
       throw new Error(`Error sanitizing BetterAuth plugins: ${error}`);
     }

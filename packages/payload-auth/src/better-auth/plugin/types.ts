@@ -44,10 +44,19 @@ export type SocialProvider = (typeof socialProviders)[number];
 
 export type LoginMethod = (typeof loginMethods)[number];
 
+type CollectionOverride = (options: {
+  collection: CollectionConfig;
+}) => CollectionConfig;
+
+/**
+ * Overrides for plugin collections. Known plugin collections use their keys
+ * below; collections built for other Better Auth plugin models (for example
+ * oauth-provider's `oauthClient`) use their collection slug.
+ */
 type PluginCollectionOverrides = {
-  [K in keyof typeof baPluginSlugs]?: (options: {
-    collection: CollectionConfig;
-  }) => CollectionConfig;
+  [K in keyof typeof baPluginSlugs]?: CollectionOverride;
+} & {
+  [slug: string]: CollectionOverride | undefined;
 };
 
 export interface PayloadAuthOptions {
@@ -453,6 +462,8 @@ export interface BuiltBetterAuthSchema {
   modelName: string;
   fields: Record<string, DBFieldAttribute>;
   order: number;
+  /** Table indexes declared by Better Auth, by Better Auth field keys. */
+  indexes?: { fields: string[]; unique?: boolean }[];
 }
 
 export type BetterAuthSchemas = Record<ModelKey, BuiltBetterAuthSchema>;

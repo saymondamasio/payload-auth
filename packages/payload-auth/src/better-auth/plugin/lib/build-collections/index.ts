@@ -19,6 +19,7 @@ import { buildOauthConsentsCollection } from "./oauth-consents";
 import { buildOrganizationRolesCollection } from "./organization-roles";
 import { buildOrganizationsCollection } from "./organizations";
 import { buildPasskeysCollection } from "./passkeys";
+import { buildPluginModelCollection } from "./plugin-model";
 import { buildRateLimitCollection } from "./rate-limit";
 import { buildScimProviderCollection } from "./scim-provider";
 import { buildSessionsCollection } from "./sessions";
@@ -97,12 +98,14 @@ export function buildCollections({
   for (const modelKey of Object.keys(resolvedSchemas) as ModelKey[]) {
     const collectionSlug = getSchemaCollectionSlug(resolvedSchemas, modelKey);
     const builder = collectionBuilders[modelKey];
-    if (!builder) continue;
-    collectionMap[collectionSlug] = builder({
-      incomingCollections,
-      pluginOptions,
-      resolvedSchemas
-    });
+    collectionMap[collectionSlug] = builder
+      ? builder({ incomingCollections, pluginOptions, resolvedSchemas })
+      : buildPluginModelCollection({
+          modelKey,
+          incomingCollections,
+          pluginOptions,
+          resolvedSchemas
+        });
   }
 
   // Add adminInvitations collection as it's not in the collectionSchemaMap

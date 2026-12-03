@@ -103,11 +103,15 @@ export function buildOauthAccessTokensCollection({
     slug: oauthAccessTokenSlug,
     admin: {
       hidden: pluginOptions.hidePluginCollections ?? false,
-      useAsTitle: getSchemaFieldName(
-        resolvedSchemas,
-        baModelKey.oauthAccessToken,
-        "accessToken"
-      ),
+      // oidc-provider names the token `accessToken`; oauth-provider names it `token`.
+      useAsTitle:
+        "accessToken" in oauthAccessTokenSchema.fields
+          ? getSchemaFieldName(
+              resolvedSchemas,
+              baModelKey.oauthAccessToken,
+              "accessToken"
+            )
+          : (oauthAccessTokenSchema.fields.token?.fieldName ?? "token"),
       description: "OAuth access tokens for custom OAuth clients",
       group: pluginOptions?.collectionAdminGroup ?? "Auth",
       ...existingOauthAccessTokenCollection?.admin

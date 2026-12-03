@@ -6,6 +6,15 @@ import type {
 } from "@/better-auth/plugin/types";
 import { getAdditionalFieldProperties } from "./model-field-transformations";
 
+/**
+ * True when a Better Auth field points at another table's `id`. Only those
+ * become Payload relationships: references to other keys (an OAuth client's
+ * `clientId`, a resource `identifier`) hold opaque strings, not document IDs.
+ */
+export function isIdReference(field: DBFieldAttribute): boolean {
+  return Boolean(field.references) && (field.references?.field ?? "id") === "id";
+}
+
 export function getCollectionFields({
   schema,
   fieldRules = [],
@@ -65,13 +74,18 @@ export function convertSchemaFieldToPayload({
     }
   } as Field;
 
-  if (field.references) {
+  if (field.references && isIdReference(field)) {
     return {
       ...baseField,
       ...("relationTo" in additionalFieldProperties
         ? { relationTo: additionalFieldProperties.relationTo }
         : { relationTo: field.references.model })
     } as RelationshipField;
+  }
+
+  // A reference to a non-id key stays a scalar column; index it like a foreign key.
+  if (field.references && !("index" in additionalFieldProperties)) {
+    return { ...baseField, index: true } as Field;
   }
 
   return baseField;
@@ -87,7 +101,7 @@ export function getPayloadFieldProperties({
 } {
   const type = field.type;
 
-  if ("references" in field) {
+  if (isIdReference(field)) {
     return { type: "relationship" };
   }
 
@@ -108,6 +122,8 @@ export function getPayloadFieldProperties({
       return { type: "text" };
     case "number":
       return { type: "number" };
+    case "json":
+      return { type: "json" };
     default:
       return { type: "text" };
   }

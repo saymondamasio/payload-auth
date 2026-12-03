@@ -220,8 +220,11 @@ import type { CollectionConfig } from 'payload';
 
       // Handle field type mapping with safer type approach
       let fieldType = mapFieldType(field.type as string, fieldName);
+      // Only references to another table's id are Payload relationships.
       const isRelationship =
-        fieldName.endsWith("_id") || !!field.references?.model;
+        fieldName.endsWith("_id") ||
+        (!!field.references?.model &&
+          (field.references.field ?? "id") === "id");
 
       collectionsStr += `    {
       name: "${isRelationship ? fieldName.replace("_id", "") : fieldName}",

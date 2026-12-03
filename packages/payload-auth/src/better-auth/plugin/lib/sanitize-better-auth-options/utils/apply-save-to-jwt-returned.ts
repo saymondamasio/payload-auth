@@ -8,6 +8,13 @@ import { flattenAllFields } from "payload";
 import { getSchemaCollectionSlug } from "../../build-collections/utils/collection-schema";
 
 /**
+ * Timestamps Better Auth itself reads back (oauth-provider derives the OIDC
+ * `auth_time` from `session.createdAt`). Hiding them from Payload's JWT is fine;
+ * hiding them from Better Auth is not.
+ */
+const betterAuthOwnedFields = new Set(["createdAt", "updatedAt"]);
+
+/**
  * Mirrors Payload's `saveToJWT: false` flags into BetterAuth `additionalFields.returned: false`
  * so cookie cache output respects collection config even if BetterAuth hooks don't run.
  */
@@ -43,6 +50,7 @@ export function applySaveToJwtReturned({
     if (saveToJWT === false || (isJoin && saveToJWT !== true)) {
       const betterAuthFieldKey =
         (field as any).custom?.betterAuthFieldKey || field.name;
+      if (betterAuthOwnedFields.has(betterAuthFieldKey)) return;
       updatedAdditionalFields[betterAuthFieldKey] = {
         ...updatedAdditionalFields[betterAuthFieldKey],
         returned: false

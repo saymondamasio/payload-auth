@@ -261,7 +261,11 @@ export const createTransform = (
     if (!modelFields) return [];
 
     return Object.entries(modelFields)
-      .filter(([, field]) => field.references?.model === joinCollectionSlug)
+      .filter(
+        ([, field]) =>
+          field.references?.model === joinCollectionSlug &&
+          (field.references.field ?? "id") === "id"
+      )
       .map(([fieldKey]) => getFieldName(model, fieldKey));
   }
 
@@ -287,8 +291,10 @@ export const createTransform = (
     fieldKey: string,
     schemaFields: Record<string, DBFieldAttribute>
   ): boolean {
-    // A field is a relationship field if it has a 'references' property defined
-    return schemaFields[fieldKey]?.references !== undefined;
+    // Only references to another table's `id` hold Payload document IDs.
+    // References to other keys (e.g. oauth-provider's clientId) are opaque strings.
+    const references = schemaFields[fieldKey]?.references;
+    return references !== undefined && (references.field ?? "id") === "id";
   }
   /**
    * Extracts a single ID value from a Payload where clause if it represents a simple ID query.
