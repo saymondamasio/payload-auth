@@ -3,8 +3,16 @@
 > under that name with an npm alias:
 >
 > ```json
-> "payload-auth": "npm:@saymondamasio/payload-auth@4.0.0-beta.0"
+> "payload-auth": "npm:@saymondamasio/payload-auth@4.0.0-beta.2"
 > ```
+>
+> The auth screens can be replaced the way Payload's own are: a view under
+> `admin.components.views` named `login`, `forgot` or `reset` (or the plugin's
+> `adminLogin`, `adminSignup`, `forgotPassword`, `resetPassword`,
+> `twoFactorVerify`) replaces that screen. It keeps the plugin's route and gets
+> the plugin's server props (`pluginOptions`, `adminInvitationsSlug`, ...)
+> alongside its own. A replaced screen signs in through Better Auth, not
+> Payload's `/login` endpoint.
 
 # payload-auth
 
